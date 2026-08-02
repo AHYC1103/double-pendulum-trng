@@ -2,7 +2,7 @@
 
 ## 中文版README文档
 ## Chinese README Document
-[README.md] (./README-CN.md)
+[README.md](README-CN.md)
 
 # double-pendulum-trng
 Double pendulum chaos hybrid true 16-digit random number generator based on Python standard library
