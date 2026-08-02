@@ -1,5 +1,6 @@
-# double-pendulum-trng
-Double pendulum chaos hybrid true 16-digit random number generator based on Python standard library
+# 基于混沌双摆模型和硬件噪声的随机数生成器
+
+基于基于混沌双摆模型和硬件噪声的真16位随机数生成器
 
 ## 英文版README文档
 ## English README Document
