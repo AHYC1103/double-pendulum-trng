@@ -2,7 +2,7 @@
 
 ## 中文版README文档
 ## Chinese README Document
- [README.md] (./README-CN.md)
+[README.md] (./README-CN.md)
 
 # double-pendulum-trng
 Double pendulum chaos hybrid true 16-digit random number generator based on Python standard library
@@ -31,12 +31,6 @@ python pend_rand.py
 ```
 
 After launching the program, follow terminal prompts to input angles for two pendulums, the program will output random numbers and save logs automatically.
-
-### Command Line Parameter Mode
-
-```bash
-python pend_rand.py 60 36
-```
 
 ### Test Example
 
