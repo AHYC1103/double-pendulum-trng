@@ -1,61 +1,82 @@
+# Double Pendulum TRNG: Chaotic Hybrid True Random Number Generator
+
+## 中文版README文档
+## Chinese README Document
+ [README.md] (./README-CN.md)
+
 # double-pendulum-trng
 Double pendulum chaos hybrid true 16-digit random number generator based on Python standard library
 
-## 项目介绍
-本工具使用**双摆混沌动力学模型**作为基础熵源，融合操作系统底层硬件真随机噪声，生成固定16位纯数字随机串。
-- 混沌特性：两层摆初始角度微小变化，经过200轮迭代后轨迹会产生巨大偏差，随机性基底强；
-- 混合真随机：引入系统硬件随机熵，**输入相同角度，每次运行输出完全不同**，规避纯数学混沌可复现的缺陷；
-- 无第三方依赖：仅使用Python内置标准库，Windows / Linux / macOS / Termux 全平台通用；
-- 双运行模式：支持交互式输入、命令行传参两种启动方式；
-- 自动日志：每次生成的角度参数与随机结果自动存入本地日志文件。
+## Project Introduction
+This tool uses the **double pendulum chaotic dynamics model** as the base entropy source, and incorporates hardware true random noise from the operating system to generate fixed 16-digit pure numeric random strings.
+- Chaotic Characteristics: Tiny changes to the initial angles of two pendulums create massive trajectory deviations after 200 iterations, delivering strong randomness.
+- Hybrid True Randomness: System hardware entropy is integrated. **Identical input angles produce completely different outputs every run**, eliminating the reproducible flaw of pure mathematical chaos models.
+- No Third-Party Dependencies: Only Python built-in standard libraries are used, compatible with Windows, Linux, macOS and Termux.
+- Dual Running Modes: Support interactive input and command-line parameter startup.
+- Automatic Logging: Input angles and generated random results are auto-saved to a local log file.
 
-## 名词释义
-1. `double-pendulum`：双摆，本项目核心物理混沌模型；
-2. `TRNG`：True Random Number Generator，真随机数发生器；
-3. `pend_rand.py`：项目主程序文件，`pend`=pendulum(摆)，`rand`=random(随机)。
+## Glossary
+1. `double-pendulum`: Double pendulum, the core physical chaotic model of this project
+2. `TRNG`: True Random Number Generator
+3. `pend_rand.py`: Main program file. `pend` = pendulum, `rand` = random
 
-## 环境依赖
-1. Python 3.6 及以上
-2. 内置模块：`math` / `hashlib` / `secrets` / `sys`
+## Environment Dependencies
+1. Python 3.6 or higher
+2. Built-in modules: `math` / `hashlib` / `secrets` / `sys`
 
-## 使用方法
-交互式运行
- 
+## Usage
+### Interactive Mode
 ```bash
 python pend_rand.py
 ```
-程序启动后根据控制台提示，依次输入两层摆的角度数值，自动输出随机数字并保存日志。
 
-### 测试示例
- 
-1. 输入参数：1 2
-2. 首次运行输出：2843880150460856
-3. 再次输入相同参数，输出完全不同 9305274825896448
+After launching the program, follow terminal prompts to input angles for two pendulums, the program will output random numbers and save logs automatically.
 
-## 核心实现原理
- 
-1. 混沌基底计算
-基于无阻尼双摆拉格朗日动力学方程，使用欧拉数值法迭代200次放大混沌效应；仅数学模型本身具备确定性，微小角度扰动即可彻底改变基底熵。
-2. 硬件真随机融合
-调用Python secrets 安全随机库，读取操作系统硬件熵（CPU热噪声、硬件中断时序），打破纯数学模型固定输出的特性。
-3. 熵均匀化处理
-将双摆浮点状态字符串与硬件随机串混合，通过SHA-256哈希消除数据相关性，最后取模映射为标准16位十进制数字。
+### Command Line Parameter Mode
 
-## 项目优势与局限
- 
-### 优势
- 
-1. 双熵源组合，随机性表现更强；
-2. 交互、命令行双启动模式，适配多种场景；
-3. 自动持久化运行日志，方便溯源；
-4. 完整输入校验与全局异常捕获，容错性高；
-5. 零第三方依赖，轻量化，跨平台兼容。
- 
-### 局限
- 
-1. 当前仅软件模拟双摆数学模型，未接入实体机械双摆+角度传感器采集真实物理摆动数据，不属于硬件物理级TRNG；
-2. 若删除 secrets 噪声代码，相同输入角度会输出固定随机串。
+```bash
+python pend_rand.py 60 36
+```
 
+### Test Example
 
-## 版权声明
+1. Input angles: 1 2
+
+2. First run output: 2843880150460856
+
+3. Re-run with same input: 9305274825896448
+
+## Core Implementation Principle
+
+1. Chaotic Basis Calculation
+Based on Lagrange dynamics equations of undamped double pendulum, Euler numerical iteration runs 200 times to amplify chaotic effects. The mathematical model itself is deterministic; tiny angle disturbance can fully change base entropy.
+
+2. Hardware True Random Fusion
+Call Python `secrets` secure random library to read OS hardware entropy  (CPU thermal noise, hardware interrupt timing ), breaking the fixed-output property of pure mathematical models.
+
+3. Entropy Homogenization Processing
+Mix double pendulum floating-point state strings with hardware random strings. SHA-256 hash removes data correlation, then modulo operation maps mixed entropy to standard 16-digit decimal numbers.
+
+## Project Advantages and Limitations
+
+### Advantages
+
+1. Dual entropy source combination provides stronger randomness
+
+2. Two startup modes fit different usage scenarios
+
+3. Auto persistent logs for easy result traceability
+
+4. Complete input validation and global exception capture, high fault tolerance
+
+5. Zero third-party dependencies, lightweight and cross-platform compatible
+
+### Limitations
+
+1. Only software simulation of double pendulum mathematical model at present; no physical mechanical pendulum   angle sensor to collect real swing data, not hardware-level TRNG
+
+2. If you remove the `secrets` noise code, identical input angles will generate fixed random strings
+
+## Copyright Notice
+
 by HeYuCheng and Doubao
