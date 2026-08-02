@@ -3,7 +3,7 @@ Double pendulum chaos hybrid true 16-digit random number generator based on Pyth
 
 ## 英文版README文档
 ## English README Document
- [README.md] (./README-CN.md)
+ [README.md](./README.md)
  
 ## 项目介绍
 本工具使用**双摆混沌动力学模型**作为基础熵源，融合操作系统底层硬件真随机噪声，生成固定16位纯数字随机串。
