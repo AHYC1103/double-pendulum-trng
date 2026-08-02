@@ -12,7 +12,6 @@ This tool uses the **double pendulum chaotic dynamics model** as the base entrop
 - Chaotic Characteristics: Tiny changes to the initial angles of two pendulums create massive trajectory deviations after 200 iterations, delivering strong randomness.
 - Hybrid True Randomness: System hardware entropy is integrated. **Identical input angles produce completely different outputs every run**, eliminating the reproducible flaw of pure mathematical chaos models.
 - No Third-Party Dependencies: Only Python built-in standard libraries are used, compatible with Windows, Linux, macOS and Termux.
-- Dual Running Modes: Support interactive input and command-line parameter startup.
 - Automatic Logging: Input angles and generated random results are auto-saved to a local log file.
 
 ## Glossary
