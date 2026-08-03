@@ -12,6 +12,7 @@ This tool uses the **double pendulum chaotic dynamics model** as the base entrop
 - Chaotic Characteristics: Tiny changes to the initial angles of two pendulums create massive trajectory deviations after 200 iterations, delivering strong randomness.
 - Hybrid True Randomness: System hardware entropy is integrated. **Identical input angles produce completely different outputs every run**, eliminating the reproducible flaw of pure mathematical chaos models.
 - No Third-Party Dependencies: Only Python built-in standard libraries are used, compatible with Windows, Linux, macOS and Termux.
+- Dual operation mode: two startup modes, interactive input and command line parameter transfer, are supported;
 - Automatic Logging: Input angles and generated random results are auto-saved to a local log file.
 
 ## Glossary
@@ -24,20 +25,64 @@ This tool uses the **double pendulum chaotic dynamics model** as the base entrop
 2. Built-in modules: `math` / `hashlib` / `secrets` / `sys`
 
 ## Usage
-### Interactive Mode
+
+1. Interactive Mode
+
 ```bash
 python pend_rand.py
 ```
 
 After launching the program, follow terminal prompts to input angles for two pendulums, the program will output random numbers and save logs automatically.
 
+2. Command Line Argument Mode
+
+```bash
+
+# Basic usage: Pendulum 1 angle, Pendulum 2 angle
+python pend_rand.py 1.05 0.63
+
+# Specify language (cn / en)
+python pend_rand.py 1.05 0.63 --lang en
+
+# Quiet mode: only output random number for scripting
+python pend_rand.py 1.05 0.63 --lang cn -q
+
+```
+
+Arguments
+ 
+- --lang: Set display language. Options: cn, en
+
+- -q / --quiet: Quiet mode. Print only the final 16-digit random number.
+
+- -h / --help: Show complete help message
+
+You can pass angles directly via command line arguments without interactive input. Language selection and quiet output are supported.
+
 ### Test Example
+
+Interactive Example
 
 1. Input angles: 1 2
 
 2. First run output: 2843880150460856
 
 3. Re-run with same input: 9305274825896448
+
+Command Line Examples
+
+```bash
+
+# Specify angles with Chinese UI
+python pend_rand.py 1.047 0.628 --lang cn
+
+# Specify angles with English UI
+python pend_rand.py 1.047 0.628 --lang en
+
+# Quiet mode (only output random number for shell script)
+python pend_rand.py 1.047 0.628 --lang en -q
+
+```
 
 ## Core Implementation Principle
 
