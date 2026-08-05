@@ -15,7 +15,6 @@ Key characteristics:
 - Hybrid true randomness: System-level hardware entropy is mixed with the chaotic simulation. Identical input angles will produce different outputs on separate runs, avoiding determinism inherent to purely mathematical models.
 - No third-party dependencies: Implemented solely with Python's built-in standard library; compatible with Windows, Linux, macOS, and Termux.
 - Two operation modes: interactive input and command-line argument mode are both supported.
-- Automatic logging: Input angles and generated results are saved to a local log file for traceability.
 
 ## Glossary
 1. `double-pendulum`: The double pendulum physical model used as the project's core chaotic system.
@@ -34,7 +33,7 @@ Key characteristics:
 python pend_rand.py
 ```
 
-After launching, follow the terminal prompts to enter the two pendulum angles. The program prints the generated random number and saves input and output to the log file automatically.
+After launching, follow the terminal prompts to enter the two pendulum angles. The program prints the generated random number.
 
 2. Command-Line Argument Mode
 
@@ -96,9 +95,8 @@ Floating-point state representations from the simulation are combined with hardw
 ### Advantages
 1. Combination of chaotic simulation and system entropy provides stronger randomness than either source alone.
 2. Two startup modes support different usage scenarios.
-3. Automatic persistent logs facilitate traceability of inputs and outputs.
-4. Comprehensive input validation and global exception handling improve robustness.
-5. Zero third-party dependencies; lightweight and cross-platform.
+3. Comprehensive input validation and global exception handling improve robustness.
+4. Zero third-party dependencies; lightweight and cross-platform.
 
 ### Limitations
 1. The project currently uses a software simulation of the double pendulum; it does not use physical sensors to collect real mechanical swing data and therefore is not a hardware-level TRNG by itself.
